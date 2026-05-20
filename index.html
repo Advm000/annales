@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annales PC · 2 Bac Maroc · SP · SM · SVT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f3;
+    --bg-2: #f0ebe0;
+    --paper: #ffffff;
+    --ink: #161616;
+    --ink-soft: #555;
+    --muted: #8a8174;
+    --accent: #c44536;
+    --accent-2: #5b7553;
+    --accent-3: #d9a441;
+    --line: #e4ddcc;
+    --shadow: rgba(0,0,0,0.05);
+  }
+  [data-theme="dark"] {
+    --bg: #1a1815;
+    --bg-2: #252220;
+    --paper: #2a2724;
+    --ink: #f5f1e8;
+    --ink-soft: #b8b0a0;
+    --muted: #7a7368;
+    --line: #3a3530;
+    --shadow: rgba(0,0,0,0.3);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  header.main-header {
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    background: rgba(250, 248, 243, 0.92);
+    backdrop-filter: blur(12px);
+    z-index: 50;
+    border-bottom: 1px solid var(--line);
+  }
+  [data-theme="dark"] header.main-header { background: rgba(26, 24, 21, 0.92); }
+  .header-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 36px; height: 36px;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 600; font-size: 18px; font-style: italic;
+  }
+  .brand-text { font-family: 'Fraunces', serif; font-weight: 500; font-size: 18px; letter-spacing: -0.01em; }
+  .brand-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.15em; }
+  .icon-btn {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+  }
+  .icon-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .hero { padding: 48px 0 32px; }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.2em;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--muted); }
+  h1.hero-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(40px, 7vw, 80px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+  h1.hero-title em { font-style: italic; color: var(--accent); font-weight: 400; }
+  .hero-desc { max-width: 560px; font-size: 16px; color: var(--ink-soft); line-height: 1.55; }
+  .filiere-selector { margin: 40px 0 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .filiere-btn {
+    padding: 16px 28px;
+    background: var(--paper);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+    color: var(--ink);
+    flex: 1; min-width: 140px;
+    text-align: left;
+  }
+  .filiere-btn:hover { transform: translateY(-2px); border-color: var(--ink-soft); }
+  .filiere-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .filiere-code { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 500; line-height: 1; margin-bottom: 4px; letter-spacing: -0.02em; }
+  .filiere-name { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.7; }
+  .filiere-stats { font-size: 12px; margin-top: 6px; opacity: 0.75; }
+  .search-bar { margin-top: 20px; display: flex; gap: 12px; max-width: 560px; }
+  .search-input {
+    flex: 1; padding: 14px 20px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif; font-size: 15px;
+    color: var(--ink); outline: none;
+    transition: all 0.2s ease;
+  }
+  .search-input:focus { border-color: var(--ink); box-shadow: 0 0 0 4px var(--bg-2); }
+  .search-input::placeholder { color: var(--muted); }
+  .tabs-wrap { margin: 32px 0 24px; display: flex; justify-content: center; }
+  .tabs {
+    display: inline-flex;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 6px; gap: 4px;
+  }
+  .tab-btn {
+    padding: 10px 24px;
+    background: transparent;
+    border: none;
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--ink); color: var(--bg); }
+  .tab-btn:not(.active):hover { color: var(--ink); }
+  .view { display: none; animation: fadeUp 0.4s ease; }
+  .view.active { display: block; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .year-groups { display: flex; flex-direction: column; gap: 16px; padding-bottom: 80px; }
+  .year-group {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px;
+    transition: all 0.25s ease;
+  }
+  .year-group-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+  .year-group-title { display: flex; align-items: baseline; gap: 16px; }
+  .year-group-num { font-family: 'Fraunces', serif; font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: -0.03em; }
+  .year-group-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.15em; }
+  .session-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 540px) { .session-row { grid-template-columns: 1fr; } }
+  .session-card {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    background: var(--bg);
+  }
+  .session-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 20px var(--shadow); }
+  .session-card.rattrap:hover { border-color: var(--accent-3); }
+  .session-card.disabled { opacity: 0.4; cursor: not-allowed; }
+  .session-card.disabled:hover { border-color: var(--line); transform: none; box-shadow: none; }
+  .session-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--muted); margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .session-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .session-card.rattrap .session-tag::before { background: var(--accent-3); }
+  .session-name { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 500; line-height: 1.1; margin-bottom: 10px; }
+  .session-resources { display: flex; gap: 6px; flex-wrap: wrap; }
+  .res-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--bg-2); color: var(--ink-soft);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .res-badge.corr { background: rgba(91,117,83,0.18); color: var(--accent-2); }
+  .res-badge.elem { background: rgba(217,164,65,0.18); color: #b8862e; }
+  [data-theme="dark"] .res-badge.elem { color: #e8b853; }
+  .chapters-list { display: flex; flex-direction: column; gap: 40px; padding-bottom: 80px; }
+  .chapter-section { border-top: 1px solid var(--line); padding-top: 28px; }
+  .chapter-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; gap: 16px; flex-wrap: wrap; }
+  .chapter-title-block { display: flex; align-items: baseline; gap: 16px; }
+  .chapter-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); letter-spacing: 0.15em; }
+  .chapter-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+  .chapter-name { font-family: 'Fraunces', serif; font-weight: 400; font-size: 28px; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+  .chapter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .exam-btn {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: left;
+    font-family: inherit;
+    color: var(--ink);
+    position: relative;
+  }
+  .exam-btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 6px 16px var(--shadow); }
+  .exam-btn.rattrap:hover { border-color: var(--accent-3); }
+  .exam-btn-year { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; line-height: 1; margin-bottom: 4px; }
+  .exam-btn-session { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .exam-btn .dot { position: absolute; top: 10px; right: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .exam-btn .dot.r { background: var(--accent-3); }
+  .pdf-viewer {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    display: flex; flex-direction: column;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .pdf-viewer.open { opacity: 1; pointer-events: auto; }
+  .pdf-bar {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .pdf-info { flex: 1; min-width: 200px; }
+  .pdf-info-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 500; line-height: 1.1; }
+  .pdf-info-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.15em; margin-top: 4px; }
+  .pdf-segments { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg-btn {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    background: transparent;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px; font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .seg-btn:hover { color: var(--ink); border-color: var(--ink); }
+  .seg-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .pdf-close {
+    width: 38px; height: 38px;
+    background: var(--accent);
+    color: white; border: none;
+    border-radius: 50%;
+    font-size: 22px; cursor: pointer;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .pdf-close:hover { transform: rotate(90deg); }
+  .pdf-frame-wrap { flex: 1; position: relative; background: #333; }
+  .pdf-frame { width: 100%; height: 100%; border: none; display: block; }
+  .pdf-loader {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.6);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    pointer-events: none;
+  }
+  .pdf-loader span { animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+  .empty { text-align: center; padding: 80px 20px; color: var(--muted); }
+  .empty-title { font-family: 'Fraunces', serif; font-size: 24px; margin-bottom: 8px; color: var(--ink); }
+  footer.site-footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 0;
+    text-align: center;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 16px; }
+    .hero { padding: 32px 0 24px; }
+    .year-group-num { font-size: 36px; }
+    .chapter-name { font-size: 22px; }
+    .pdf-bar { padding: 12px 14px; }
+    .pdf-info-title { font-size: 17px; }
+    .tab-btn { padding: 8px 16px; font-size: 13px; }
+    .chapter-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+    .filiere-btn { padding: 14px 18px; }
+    .filiere-code { font-size: 22px; }
+  }
+  .icon { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+
+<header class="main-header">
+  <div class="container">
+    <div class="header-row">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div>
+          <div class="brand-text">Annales PC</div>
+          <div class="brand-sub">2 Bac · Maroc</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Thème">
+        <svg class="icon" id="theme-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5"></circle>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Examens nationaux · Physique-Chimie</div>
+    <h1 class="hero-title">Toutes les <em>annales</em>,<br>trois filières.</h1>
+    <p class="hero-desc">Examens nationaux de Physique-Chimie pour la 2ème année du Bac marocain. Sciences Physiques, Sciences Maths, Sciences SVT — sessions Normale et Rattrapage avec corrections.</p>
+
+    <div class="filiere-selector" id="filiere-selector">
+      <button class="filiere-btn active" data-filiere="SP">
+        <div class="filiere-code">SP</div>
+        <div class="filiere-name">Sciences Physiques</div>
+        <div class="filiere-stats" id="stats-SP"></div>
+      </button>
+      <button class="filiere-btn" data-filiere="SM">
+        <div class="filiere-code">SM</div>
+        <div class="filiere-name">Sciences Maths</div>
+        <div class="filiere-stats" id="stats-SM"></div>
+      </button>
+      <button class="filiere-btn" data-filiere="SVT">
+        <div class="filiere-code">SVT</div>
+        <div class="filiere-name">Sciences Vie & Terre</div>
+        <div class="filiere-stats" id="stats-SVT"></div>
+      </button>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" class="search-input" id="search" placeholder="Rechercher : 2024, ondes, rc, dosage...">
+    </div>
+  </div>
+</section>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" data-view="years">Par année</button>
+    <button class="tab-btn" data-view="chapters">Par chapitre</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="view active" id="view-years">
+    <div class="year-groups" id="year-groups"></div>
+  </div>
+  <div class="view" id="view-chapters">
+    <div class="chapters-list" id="chapters-list"></div>
+  </div>
+  <div class="empty" id="empty-state" style="display:none;">
+    <div class="empty-title">Aucun résultat</div>
+    <div>Essaie un autre mot-clé.</div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">PDFs hébergés sur Google Drive · Source : AdrarPhysic</div>
+</footer>
+
+<div class="pdf-viewer" id="pdf-viewer">
+  <div class="pdf-bar">
+    <div class="pdf-info">
+      <div class="pdf-info-title" id="pdf-title">Examen</div>
+      <div class="pdf-info-sub" id="pdf-sub">Session</div>
+    </div>
+    <div class="pdf-segments" id="pdf-segments"></div>
+    <button class="pdf-close" id="pdf-close" aria-label="Fermer">×</button>
+  </div>
+  <div class="pdf-frame-wrap">
+    <div class="pdf-loader"><span>Chargement</span></div>
+    <iframe class="pdf-frame" id="pdf-frame" src="" allow="autoplay"></iframe>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  SP: [
+    { y:2025, s:'N', sujet:'1ZToIqTGwLTqXwNMtwjE8SAWuPoXNbLw8', elements:'1ViUsPmH0UiebDX4UPI5xqa5NmGq9rP62', corr:['1ii2bOuVbVO8rc8WRrvIgUvtxsHPCF_D4','1Y389-1jCQQg_8gL8OoDnFZz4Yoy2OECn','1owNSCxBtD_27J-S-LxhdyAsrV8O7G1Gm'] },
+    { y:2025, s:'R', sujet:'1tHGgYHI8_qhUu0vsWKX_BQeT551JWG6x', corr:['1lb1Mfo_eqAyqujrZL95vZO_ONCj8BVTz','10u0QQdpCnNq7i5SUMVj5gYcj7deUc_w_'] },
+    { y:2024, s:'N', sujet:'1mmmHC2MURUsI0GuzrpICD6AqCqb1ThX4', elements:'1n8AdnHKo8TES9VwRItJDh_hXZqCw2xiW', corr:['1UZulzTqpdFpAAI367v52pAJIyGJJifi2','1gkq0y5FEV5PvqjKN1r39SChtae_Lvlkr'] },
+    { y:2024, s:'R', sujet:'1QklNcWWZS57Ywq9SgERKo9EeyYmfrQUE', corr:[] },
+    { y:2023, s:'N', sujet:'1iRsTADq09_VHr7dN55jD4XCtusnD20og', elements:'1a4RLl8AuKVJKJyIHlKEhqXaF09z7uTgx', corr:['1bSZYpxfITRZD1vCRF7XvDfhV0pzDLkNN'] },
+    { y:2023, s:'R', sujet:'1BhAQ1iGoOoQDlKtwdzGzYJsxnI3h83SE', elements:'1oCMccmKN8yCMcztND5hWvzn_ruati6-i', corr:['1awgE8LYIuVr9hhWtecsoWLe7QeZKoQ_O'] },
+    { y:2022, s:'N', sujet:'13fgZ7r-dBeDCTWfbrT8vXuUHaHTJpIjF', elements:'1k9WQUepNJkscfvjyaNQB3-eVWnk4PE_2', corr:['148UogggFPaW1LENFT1AgeSaB8AStLNqz','1mnFqwh2EHRwL5jJuWyKw5ztgSk0wUGFA'] },
+    { y:2022, s:'R', sujet:'1RCaP506Jmz69L9DuQ3HdTYk6fphKevbC', elements:'1Hrc-tGDOqVJCsgFrLqWaSxzdegEa_iht', corr:['15FGq3LJV1hvhDt4oA0pCz2z7DSu-aRGM'] },
+    { y:2021, s:'N', sujet:'1Vuts3IZEhizLwCODJbZX3neD0YAJ7eun', elements:'1ZB7Hv7Hh4CwnOIewkIXm1RfJZ0MoJ973', corr:['1wCWIsLVXanxQvY1d8RZlnXsWGCsLnTC7'] },
+    { y:2021, s:'R', sujet:'1VRsTBsJzWds8SVlW4g0BWf_1leGi8CRf', elements:'1NeFKw-XuWu4a1WZDNIhdie4_WWAfiblr', corr:['1mBov01XE1mr_FlFIf_GNbqSGR3-5LbwC'] },
+    { y:2020, s:'N', sujet:'1OZ8GdbUS5wTeFFzZX1VwdRNrpFZljjWm', elements:'1v-yn0Z_OCSw4XWuMWde9qyeBk5AFmRsl', corr:['1CXV-y4Xt4HzrGEcvd4kl_TEAdvEEVxqZ'] },
+    { y:2019, s:'N', sujet:'17gDzgu1UWKap25E0cH0cVyzbu6OyYHzD', elements:'1iFwtNmPgNGbjNFukFPlfwjasbsgcIqRI', corr:['1HX_R_gUEbvozcatnzTNRivV1a1JSjwMY','1CP5DrgmXqqAIdfcU_u8j7VUC8KJKmAZ7'] },
+    { y:2019, s:'R', sujet:'1Yev6LDwqPAzANbhRGb2zjMvvxax2jUTc', elements:'15kSY-Br4Mh8iVj_yi3WFs67u9kFlCJxc', corr:['1VOnTl4nA_xFz9rRJIFVbfJwpxwzkMk7Y'] },
+    { y:2018, s:'N', sujet:'1IXSdiS2vxizDqv7Rtfw8A1QJIODkypKE', elements:'13mQ7_5V8w7fLqv4L-h5Vi2ZJZ_j2nfQx', corr:['1uIZ5q-3njXNXF95nrRthT5KzbypWblIq','1TAUt0GdmdvdfSqZNia5rzv1xijH_e-Ur'] },
+    { y:2018, s:'R', sujet:'1MlOxvAnSVE7AcYu3VTuWkYwtNk8AGChs', elements:'16DFjPQSoQKWRNBuD4qC1fww-Z4pW1sbD', corr:['1AcN5XTlllsDCFJ_v_chjyTqw9Olr_j9U'] },
+    { y:2017, s:'N', sujet:'15NSxZRHQCz8T_8RKJGLN7aauWu4ctkqv', elements:'12c4snh1wNFkOVdT95Fjcw90nRKu_vh5v', corr:['15bHgP2HehA0B8QHna3V-3zWniyD9Q0l7','1JYNZ31DLMB-hlYjdmm0H6hp4TXiixg8j'] },
+    { y:2017, s:'R', sujet:'1G37e2XzSMQ6avVGKqWEryopyaeE933Y5', elements:'14UDajBR2Xf7rPctZ34phN8_R6Lt2Z_JD', corr:['14pFLHbu9zlUh-K2K42bGmKHh093BBnV5'] },
+    { y:2016, s:'N', sujet:'1IN3Xv-M-oic7AY2ObWIRaIK4FKwVpDUS', elements:'1dMIWB5W5lNvOSnyRg_rTON0DBNhBcfCn', corr:['1vSnxpnI5CfyCdiNTEdfi8zEJqvvHiYLJ'] },
+    { y:2016, s:'R', sujet:'1LgB7kquI9fdxxN92f5zH2OIugm4dErdD', corr:['1_xJwHtWDU1_s1RllMPXY0KsFgOPVKS3G'] },
+    { y:2015, s:'N', sujet:'1fxHDEE6b_sOgX_cwTm84aDkaLf29uwho', corr:[] },
+    { y:2015, s:'R', sujet:'15DQAYUlDxQ1VLPeSWNrsAhifKFlHZne1', corr:[] },
+    { y:2014, s:'N', sujet:'1q_qlepqJpnVG0qH4QrGBj-IU9FL5nPDx', corr:[] },
+    { y:2014, s:'R', sujet:'1qSbVcvO04Qk92OPaK-EsOV3On6IIojny', corr:[] },
+    { y:2013, s:'N', sujet:'19stjbY3lV_JEZ7VENs2Js9RdIUm_i9jK', corr:[] },
+    { y:2013, s:'R', sujet:'1y-8o9rHSTE1-JFe0Y1JrFX07m8eVjC5Y', corr:[] },
+    { y:2012, s:'N', sujet:'1R-NBLpVS5K00uQtNvCXDZFp9FGF6tWD-', corr:[] },
+    { y:2012, s:'R', sujet:'17a1t-lFeBZfrtCVXsUcnrQT0tyiQcPH4', corr:[] },
+    { y:2011, s:'N', sujet:'1Ktr1VqlHzBj8k02OqPg_Z9OKEQqQdNyx', corr:[] },
+    { y:2011, s:'R', sujet:'1Q1z6g9M_I2FcPyQU1Mm8m-ekBX62bdqj', corr:[] },
+    { y:2010, s:'N', sujet:'16gx5i2K8DT2z7ETIubGSGR3DmBRJfCKM', corr:[] },
+    { y:2010, s:'R', sujet:'1TfkkEL9h9YquipJfFAtyVSY6FzPcZtkP', corr:[] },
+    { y:2009, s:'N', sujet:'1x574PrNoRtHPu1-NrE-c66mVJ9RCRPZv', corr:[] },
+    { y:2009, s:'R', sujet:'1gY1imIoGJV4z7NMrEYIwvpu1w0Djy2JE', corr:[] },
+    { y:2008, s:'N', sujet:'13EFq2LrknyxcXhR92xP3zrMKxMK2xWDw', corr:[] },
+    { y:2008, s:'R', sujet:'14-eHQJsN7NAlFtYr9-VW2BTyM14J4HX_', corr:[] }
+  ],
+  SM: [
+    { y:2025, s:'N', sujet:'1GAcXjBjPs4vogcr5H7F4Rt5AljwpWJXC', elements:'1TZ9rN5pyFVfpRzlqDBpCXuwsF-98JfSn', corr:['1RdN_4Q02UdhmtmlnQM9iIxZ4yAe01VZH','16GndtJyDgqpSeUWLCU9feAogLQQ4ZK2R','1ba4jZqbjdHsQ5veKAsQztX-bOzRjl1U9','1MfnZXoszJ3t-8UqJxOOBfZTxUFWIQDnf'] },
+    { y:2025, s:'R', sujet:'1mTW1Jzr3NOaHyG_Qif212oCxAH3bHfPY', corr:['1GLNKFAWWLZxM5cnGpQBQET9A8sfoAXOH','1EeMbXYjmhyw27tG57es_A_IlpCr4SmG4'] },
+    { y:2024, s:'N', sujet:'1iAmRg8HRrqXKSBd4NJqVijgWqcwZnMK7', elements:'1ziswiHyjo3boBynwhZUaoXZZdudd6DAV', corr:['1ldJXeayF_x53_Y6hdf5yH6QSxUaRGW1U'] },
+    { y:2024, s:'R', sujet:'1V_OOCskJfK-LnVjhXHP9UUBNIKPzBFgi', elements:'1LTvYjwJ-QfUgc0W9xa92uAmpeNa7uZaY', corr:['1AiKnVVRJhyVX8Cw2HW_tdOhTx12r5ait'] },
+    { y:2023, s:'N', sujet:'1zZB6my-PIc64TrxcivfEhOkNr766YePh', elements:'1x0slH0jsFaP8DJBRJ7G2daWunEYJvm9F', corr:['1t4mAZG4evz6UpfYNRtfQxr8qGH0HhLh1'] },
+    { y:2023, s:'R', sujet:'1uQr11lgYE3GuSSBhB-LvyFczwlJ1U2Kf', elements:'16PbKidyTTjE4x-t3zuU4b-umxhy2T3cq', corr:[] },
+    { y:2020, s:'N', sujet:'1rai4PLqvI6ZnZw3YN27_8Q7xi80MNyxz', elements:'1YSGBt2zJrJIT3HEKoKvZrXLeR7_R50eD', corr:[] },
+    { y:2019, s:'N', sujet:'1T6Zc97abq3oGQer1ZjzTWQez57V6Rvdi', elements:'1-pgQhPMN3tHEN8m3R-feAUPzRiic7vRy', corr:['13khrRHmk9MBPKZMDPjPQRBQSU89YknqS'] },
+    { y:2019, s:'R', sujet:'1L0338R7ljr_e4KRATB0pcacxZ-dYMP7A', elements:'1Q-CSQcvshaqYEK3lNgRlqFRCak8_y1Qk', corr:['1p3Aa2I0iyG7XHjPbvNDcewRqwQsJtnYa','1rAhBIMZarVvICn4jNvMD8gisO2-5w52V'] },
+    { y:2018, s:'N', sujet:'1ae2wLLr9blfQI0ihy78v6C74hXfgRr8f', elements:'1b6aBdRqH-Ggzy3wCrIfzn69eq6qX-3OC', corr:['1AqQomHby5ZKamZr0G-N-LXs33cYk9bpt','1cd92fGy4RmuaoLXGghYpFSZKfb65oUwx','1kbZTNpcPdXakHkU8qMHfKjyAEFUgR8PH'] },
+    { y:2018, s:'R', sujet:'1aBewIG12QqvQLyD4BtnXbZRBNbNiNv13', elements:'13koDWbyaZKcBE9hDrxgIwaKEFSrYANd3', corr:[] },
+    { y:2017, s:'N', sujet:'1wi2uprcx1H_JUNvNXezRREOdntPyev1O', elements:'141mKyPH6wkJhLFvsAMkEAIc5NLs9l5bX', corr:['1w5Z7ONtHYh3bzuA2msBQ1I9DsSD1cQd1','1Pa2gaRWE-Qi9ugI-OrLXWBPCx5pKeoC1'] },
+    { y:2017, s:'R', sujet:'1Q3tp_5rBcLZnSOWpF4rcCjGWQ58Qg-8N', elements:'1pUcqDrPZ2YvqqhaJCz1nydLxRXGt2BOZ', corr:['1nHckK9AABadzBx7BcMbfFTkOGN1Rujrn','1kSm2EmN2bPCJjq2jnpHeum1VCHtyYj-4'] },
+    { y:2016, s:'N', sujet:'1AFggqUYb0xIVPOIPqV_fDcaJKvypBlhJ', elements:'1OTM-Uw5Ylzl0f2we9UYfCIuwkCsVa1F2', corr:[] },
+    { y:2016, s:'R', sujet:'1viXBHYYndJHus4hgiwO55MaIvw25z18g', elements:'1Vq8oYuY0aU6LYNra_RlTS8Un7dEgwgv4', corr:['1nOp1cGt0fqCApZpQdg4behGcLF9t7vxs'] },
+    { y:2015, s:'N', sujet:'1LcEHCysW7xEVA4pd9Vg1zJn7XP1LFsqs', corr:[] },
+    { y:2015, s:'R', sujet:'1GuT-UvdCPLxRNcCdyA0V9f6C3TPKgUzR', corr:[] },
+    { y:2014, s:'N', sujet:'1tqGZTTzHuBaEiiobyzeqiqvinGIfEa8Y', corr:[] },
+    { y:2014, s:'R', sujet:'1ALEmuI8Qa4AN4EyeiscnPKr79M2GUsC1', corr:[] },
+    { y:2013, s:'N', sujet:'11kNIDkILhJZNOjnRq7sZ11exMxBnITmL', corr:[] },
+    { y:2013, s:'R', sujet:'19h_NC92ljm37PVqOI_ebKOMrKmlb0FrA', corr:[] },
+    { y:2012, s:'N', sujet:'14rc_2dC2eE6fTbTD3o8QwK3UC5Myicbf', corr:[] },
+    { y:2011, s:'N', sujet:'1e28NObCNNz3f7QJU7F6feZKNmG26jKmw', corr:[] },
+    { y:2011, s:'R', sujet:'1CopitVJNDtp6NQdg5Vsa4nppapw770Jd', corr:[] },
+    { y:2010, s:'N', sujet:'1CxBf4gtHCg7pc8j5KUyDVluesXGYGmq2', corr:[] },
+    { y:2010, s:'R', sujet:'1ahPkvHKgHpLlPRajZdmV_iJAZzMWhE-A', corr:[] },
+    { y:2009, s:'N', sujet:'1UVHq_GWJAsMcbzWcQ8BpZzFu2sRFS-62', corr:[] },
+    { y:2009, s:'R', sujet:'1BfL7-qYYZyRtYyYe8MMeJc-FS98fmh61', corr:[] },
+    { y:2008, s:'N', sujet:'1h5ma3-exDrLrxlsR-JMpxs4centUixOu', corr:[] },
+    { y:2008, s:'R', sujet:'1ImJHgRhBr-Sqp_Tf8oJr-ulRiRvKdiy4', corr:[] }
+  ],
+  SVT: [
+    { y:2025, s:'N', sujet:'1O89U2bnYmyt_m6lF7IbeEWSmezXkXaPe', elements:'1YhsklTy4cVSeZFyCcdRapPuGbX9EtRFH', corr:['1qEsDkWxOAemp2xSHPPGMam4rq7mvBlVi'] },
+    { y:2025, s:'R', sujet:'1Pr8QyqZx0aCezmF5Xf415l_nwiHlsflh', corr:[] },
+    { y:2024, s:'N', sujet:'1foqeF81ToV0UBbAv84icGhx3obZxZvHL', elements:'1eBOauJrdPmAZ0UXTG2BVYRmOveKI5Zcq', corr:[] },
+    { y:2024, s:'R', sujet:'1PMC6p3R_Oz_97EXxSSOtxXWJA0tgpFdY', elements:'1jxONHj2YX3nfLYIiPlWR7G9y9fL3ZR7A', corr:[] },
+    { y:2023, s:'N', sujet:'1cavb8oxwdPX1oSH3tFlGx5-K79uYa2S8', elements:'1as8pyblRLNxfVzfBp-nqCaHXPGLgHijl', corr:['1waBIVISICCywlEy0xh6yz7zGcBgVllqd'] },
+    { y:2023, s:'R', sujet:'1SP9qUaDpc1M03xGLX0IYIVss-UYcJ3Y2', elements:'1X6PiQaUsoMvqr9eMBukRV2LszEhXLNqY', corr:[] },
+    { y:2019, s:'N', sujet:'1nusSuujkIu6fN-61nAs2pynMwWxf2c3x', elements:'1SM89-I_ta_VbBJnN6_eoHlofIWUwzh3n', corr:['1XnSHNu0yb2vpO6w0-KtRfA1BLGHvFRf9'] },
+    { y:2019, s:'R', sujet:'1YNvOnmeKPoOCDJxH9xbCWnziPHhqblNi', elements:'143HdLR9rfqL6hF8AGXmZ7puzyY-E6bpg', corr:[] },
+    { y:2018, s:'N', sujet:'1jiiZ7t0Ah5dUJ-8bQWLyLLTOTp8-5W6X', elements:'1YxYu5DwWzLkqrSiZVGU3u6NinVLY-6VG', corr:['1Dkt76sxZlR0ypGWMG7B1DgXlDp7W5UBw','1CarWC4Fn_tBQMzcaKx_9VMXq453CQSOV'] },
+    { y:2018, s:'R', sujet:'1Sijbnggeo07Bl27sh8uo5NzASpxYUAjP', elements:'16P_oGbrDiKS0U_qLldskz7TLi34V9H-L', corr:['1s23wBVPzgpZHOpPl3GDP6PLYfe1Kext5'] },
+    { y:2017, s:'N', sujet:'1XW412CtMWSsj3iWW69FNAcAbGrwQdRdu', elements:'1AzsOUYQfAYdeYv-1cxCQZWBb0Ry-2JA-', corr:['1-auS0eBf2umcqVpmdf5UdbK-h4aTjZEV','1UKNjADuTOusuHj0CHQqgwvvyQ7ecvfzv'] },
+    { y:2017, s:'R', sujet:'1hxulMXWaF1UK-vlV4b8_yAQU9YjygzXz', elements:'1m7YAop7QtIvyQAuhkDmHhQVuRNPpzyZ7', corr:['1HKF7G1Q-i1sSpHqNOMRyDsQIfBMETBmh'] },
+    { y:2016, s:'N', sujet:'1IbLmxinngwzIVlJnxJ9vM-nHm4ZVTD_c', elements:'1dHRnSOPM-Nw9qcOSN24fvkxbBZd1T46G', corr:['1AVDUxvV8uhHQ4wD9KkfMk5KPK5HyFhsq'] },
+    { y:2016, s:'R', sujet:'1dioNV2CKovkcXQW0x3rVxpmUG8gbkmq7', elements:'1ljFgmG-7aozmCGoIQ_2cmENxp7qJj5pi', corr:['14SF-i2FoqZ6e7Qd20ACVwJUO6oEhXR7-'] }
+  ]
+};
+
+const CHAPTERS = [
+  { name:'Ondes mécaniques progressives', cat:'Ondes', years:[[2014,'N'],[2017,'N'],[2018,'R'],[2021,'N'],[2023,'N'],[2024,'N']] },
+  { name:'Ondes mécaniques périodiques', cat:'Ondes', years:[[2015,'N'],[2016,'N'],[2019,'N'],[2020,'N'],[2022,'N'],[2024,'N'],[2025,'N']] },
+  { name:'Ondes lumineuses · Diffraction', cat:'Ondes', years:[[2014,'N'],[2016,'N'],[2017,'N'],[2018,'N'],[2020,'N'],[2021,'R'],[2023,'N'],[2024,'N'],[2025,'N']] },
+  { name:'Décroissance radioactive', cat:'Nucléaire', years:[[2014,'N'],[2016,'N'],[2018,'N'],[2019,'R'],[2020,'N'],[2021,'N'],[2022,'N'],[2023,'R'],[2024,'N'],[2025,'N']] },
+  { name:'Noyaux · Masse et énergie', cat:'Nucléaire', years:[[2015,'N'],[2017,'N'],[2018,'R'],[2019,'N'],[2021,'N'],[2023,'N'],[2024,'R'],[2025,'R']] },
+  { name:'Dipôle RC', cat:'Électricité', years:[[2014,'N'],[2017,'N'],[2019,'R'],[2020,'N'],[2023,'N'],[2025,'N']] },
+  { name:'Dipôle RL', cat:'Électricité', years:[[2015,'N'],[2018,'N'],[2021,'N'],[2022,'R'],[2024,'N']] },
+  { name:'Circuit RLC libre', cat:'Électricité', years:[[2014,'N'],[2016,'N'],[2019,'N'],[2022,'N'],[2024,'R'],[2025,'N']] },
+  { name:"Modulation d'amplitude", cat:'Électricité', years:[[2015,'N'],[2018,'N'],[2020,'N'],[2022,'N']] },
+  { name:'Lois de Newton · Chute libre', cat:'Mécanique', years:[[2014,'N'],[2018,'N'],[2020,'R'],[2021,'N']] },
+  { name:'Mouvement dans champ uniforme', cat:'Mécanique', years:[[2015,'N'],[2017,'N'],[2020,'N'],[2022,'R'],[2023,'N'],[2025,'N']] },
+  { name:'Satellites · Planètes', cat:'Mécanique', years:[[2016,'N'],[2019,'N'],[2022,'N'],[2024,'N']] },
+  { name:'Pendule élastique', cat:'Mécanique', years:[[2014,'N'],[2017,'N'],[2019,'R'],[2021,'N'],[2024,'N']] },
+  { name:'Pendule pesant', cat:'Mécanique', years:[[2015,'N'],[2018,'N'],[2019,'N'],[2023,'N']] },
+  { name:'Suivi temporel · Vitesse', cat:'Chimie', years:[[2014,'N'],[2017,'N'],[2018,'R'],[2019,'N'],[2021,'N'],[2022,'R'],[2023,'N'],[2025,'N']] },
+  { name:"État d'équilibre · Qr", cat:'Chimie', years:[[2016,'N'],[2019,'N'],[2020,'N'],[2022,'N'],[2024,'R']] },
+  { name:'Acide-base · Dosage', cat:'Chimie', years:[[2015,'N'],[2016,'N'],[2018,'N'],[2019,'R'],[2020,'N'],[2022,'N'],[2023,'R'],[2024,'N']] },
+  { name:'Piles · Électrolyse', cat:'Chimie', years:[[2014,'N'],[2018,'N'],[2021,'N'],[2023,'N'],[2024,'R']] },
+  { name:'Estérification · Hydrolyse', cat:'Chimie', years:[[2015,'N'],[2017,'N'],[2018,'R'],[2020,'N']] }
+];
+
+let currentFiliere = 'SP';
+let currentView = 'years';
+let searchTerm = '';
+
+const $ = id => document.getElementById(id);
+const yearGroups = $('year-groups');
+const chaptersList = $('chapters-list');
+const searchInput = $('search');
+const emptyState = $('empty-state');
+const viewYears = $('view-years');
+const viewChapters = $('view-chapters');
+
+function updateStats() {
+  ['SP','SM','SVT'].forEach(f => {
+    const exams = DATA[f];
+    const years = new Set(exams.map(e => e.y));
+    $('stats-' + f).textContent = `${years.size} années · ${exams.length} sessions`;
+  });
+}
+
+function renderYears() {
+  yearGroups.innerHTML = '';
+  const exams = DATA[currentFiliere];
+  const byYear = {};
+  exams.forEach(e => {
+    if (!byYear[e.y]) byYear[e.y] = { N:null, R:null };
+    byYear[e.y][e.s] = e;
+  });
+  const years = Object.keys(byYear).sort((a,b) => b-a);
+  let visible = 0;
+  years.forEach(y => {
+    if (searchTerm && !String(y).includes(searchTerm)) return;
+    visible++;
+    const yd = byYear[y];
+    const group = document.createElement('div');
+    group.className = 'year-group';
+    group.innerHTML = `
+      <div class="year-group-header">
+        <div class="year-group-title">
+          <div class="year-group-num">${y}</div>
+        </div>
+        <div class="year-group-meta">Année scolaire ${parseInt(y)-1} — ${y}</div>
+      </div>
+      <div class="session-row">
+        ${renderSessionCard(yd.N, y, 'N')}
+        ${renderSessionCard(yd.R, y, 'R')}
+      </div>
+    `;
+    yearGroups.appendChild(group);
+  });
+  emptyState.style.display = (visible === 0 && currentView === 'years') ? 'block' : 'none';
+  bindSessionClicks();
+}
+
+function renderSessionCard(exam, year, session) {
+  const isR = session === 'R';
+  const label = isR ? 'Session Rattrapage' : 'Session Normale';
+  if (!exam) {
+    return `<div class="session-card disabled ${isR?'rattrap':''}">
+      <div class="session-tag">${label}</div>
+      <div class="session-name">Non disponible</div>
+    </div>`;
+  }
+  const badges = ['<span class="res-badge">Sujet</span>'];
+  if (exam.elements) badges.push('<span class="res-badge elem">Éléments</span>');
+  if (exam.corr && exam.corr.length) {
+    badges.push(`<span class="res-badge corr">${exam.corr.length} correction${exam.corr.length>1?'s':''}</span>`);
+  }
+  return `<div class="session-card ${isR?'rattrap':''}" data-year="${year}" data-session="${session}">
+    <div class="session-tag">${label}</div>
+    <div class="session-name">Examen ${year}</div>
+    <div class="session-resources">${badges.join('')}</div>
+  </div>`;
+}
+
+function bindSessionClicks() {
+  document.querySelectorAll('.session-card:not(.disabled)').forEach(card => {
+    card.addEventListener('click', () => {
+      const y = parseInt(card.dataset.year);
+      const s = card.dataset.session;
+      const exam = DATA[currentFiliere].find(e => e.y === y && e.s === s);
+      if (exam) openExam(exam);
+    });
+  });
+}
+
+function renderChapters() {
+  chaptersList.innerHTML = '';
+  const term = searchTerm.toLowerCase();
+  const exams = DATA[currentFiliere];
+  const cats = {};
+  CHAPTERS.forEach(c => {
+    if (!cats[c.cat]) cats[c.cat] = [];
+    cats[c.cat].push(c);
+  });
+  let visible = 0;
+  let idx = 0;
+  Object.keys(cats).forEach(cat => {
+    cats[cat].forEach(ch => {
+      idx++;
+      const matchesName = ch.name.toLowerCase().includes(term) || ch.cat.toLowerCase().includes(term);
+      const matchesYear = term && /^\d+$/.test(term) && ch.years.some(([y]) => String(y).includes(term));
+      if (term && !matchesName && !matchesYear) return;
+
+      const availableExams = ch.years
+        .map(([y, s]) => exams.find(e => e.y === y && e.s === s))
+        .filter(Boolean);
+
+      if (availableExams.length === 0) return;
+
+      visible++;
+      const section = document.createElement('div');
+      section.className = 'chapter-section';
+      const examsHtml = availableExams.map(e => `
+        <button class="exam-btn ${e.s==='R'?'rattrap':''}" data-y="${e.y}" data-s="${e.s}" data-ch="${ch.name}">
+          <div class="dot ${e.s==='R'?'r':''}"></div>
+          <div class="exam-btn-year">${e.y}</div>
+          <div class="exam-btn-session">${e.s==='N'?'Normale':'Rattrapage'}</div>
+        </button>
+      `).join('');
+      section.innerHTML = `
+        <div class="chapter-header">
+          <div class="chapter-title-block">
+            <span class="chapter-num">${String(idx).padStart(2,'0')} · ${ch.cat}</span>
+          </div>
+          <span class="chapter-count">${availableExams.length} examen${availableExams.length>1?'s':''}</span>
+        </div>
+        <h3 class="chapter-name">${ch.name}</h3>
+        <div class="chapter-grid">${examsHtml}</div>
+      `;
+      chaptersList.appendChild(section);
+    });
+  });
+  chaptersList.querySelectorAll('.exam-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const y = parseInt(btn.dataset.y);
+      const s = btn.dataset.s;
+      const chapterName = btn.dataset.ch;
+      const exam = DATA[currentFiliere].find(e => e.y === y && e.s === s);
+      if (exam) openExam(exam, chapterName);
+    });
+  });
+  emptyState.style.display = (visible === 0 && currentView === 'chapters') ? 'block' : 'none';
+}
+
+const viewer = $('pdf-viewer');
+const pdfFrame = $('pdf-frame');
+const pdfTitle = $('pdf-title');
+const pdfSub = $('pdf-sub');
+const pdfSegments = $('pdf-segments');
+const pdfClose = $('pdf-close');
+
+function openExam(exam, chapterContext) {
+  pdfTitle.textContent = `Examen ${exam.y} · ${currentFiliere}`;
+  let sub = exam.s === 'N' ? 'Session Normale' : 'Session Rattrapage';
+  if (chapterContext) sub = `${chapterContext} · ${sub}`;
+  pdfSub.textContent = sub;
+
+  pdfSegments.innerHTML = '';
+  const segments = [{ label: 'Sujet', id: exam.sujet }];
+  if (exam.elements) segments.push({ label: 'Éléments', id: exam.elements });
+  if (exam.corr) exam.corr.forEach((id, i) => segments.push({ label: `Correction ${i+1}`, id }));
+
+  segments.forEach((seg, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'seg-btn' + (i === 0 ? ' active' : '');
+    btn.textContent = seg.label;
+    btn.addEventListener('click', () => {
+      pdfSegments.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      loadPdf(seg.id);
+    });
+    pdfSegments.appendChild(btn);
+  });
+
+  loadPdf(segments[0].id);
+  viewer.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function loadPdf(id) {
+  pdfFrame.src = `https://drive.google.com/file/d/${id}/preview`;
+}
+
+function closeViewer() {
+  viewer.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { pdfFrame.src = ''; }, 300);
+}
+
+pdfClose.addEventListener('click', closeViewer);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && viewer.classList.contains('open')) closeViewer();
+});
+viewer.addEventListener('click', (e) => {
+  if (e.target === viewer) closeViewer();
+});
+
+document.querySelectorAll('.filiere-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filiere-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFiliere = btn.dataset.filiere;
+    applyFilter();
+  });
+});
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentView = btn.dataset.view;
+    viewYears.classList.toggle('active', currentView === 'years');
+    viewChapters.classList.toggle('active', currentView === 'chapters');
+    applyFilter();
+  });
+});
+
+let searchTimer;
+searchInput.addEventListener('input', (e) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    searchTerm = e.target.value.trim();
+    applyFilter();
+  }, 150);
+});
+
+function applyFilter() {
+  if (currentView === 'years') renderYears();
+  else renderChapters();
+}
+
+const themeToggle = $('theme-toggle');
+const themeIcon = $('theme-icon');
+const SUN = `<circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>`;
+const MOON = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  themeIcon.innerHTML = theme === 'dark' ? SUN : MOON;
+}
+
+themeToggle.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme') || 'light';
+  applyTheme(current === 'light' ? 'dark' : 'light');
+});
+
+applyTheme('light');
+
+updateStats();
+renderYears();
+</script>
+
+</body>
+</html>
